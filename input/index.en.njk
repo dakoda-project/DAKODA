@@ -12,20 +12,25 @@ title: DAKODA Infrastructure
 <h2>What is this site about?</h2>
 <p>The DAKODA project explored the automatic annotation of verb placement and developmental stages. The DAKODA infrastructure is a research platform where you can search learner corpora of German as a second language, download structured datasets for these corpora, and analyse them using the available metadata.</p>
 
+{% from "icons.njk" import icon %}
 <div class="cards">
-  <section class="card">
+  <section class="card with-icon">
+    {{ icon("repository") }}
     <h3><a href="/repository.en.html">Repository</a></h3>
     <p>Download corpora from the repository in various file formats. Some datasets are only accessible after authorization.</p>
   </section>
-  <section class="card">
+  <section class="card with-icon">
+    {{ icon("dashboard") }}
     <h3><a href="/dashboard.en.html">Dashboard</a></h3>
     <p>Use the interactive dashboard to analyse data across corpora and visualize the results.</p>
   </section>
-  <section class="card">
+  <section class="card with-icon">
+    {{ icon("metadata") }}
     <h3><a href="/metadata.en.html">Metadata</a></h3>
     <p>Download the DAKODA metadata scheme and further material explaining the variables, and search all fields of the scheme.</p>
   </section>
-  <section class="card">
+  <section class="card with-icon">
+    {{ icon("notebooks") }}
     <h3><a href="/notebooks.en.html">Analysis recipes</a></h3>
     <p>Use prepared Jupyter notebooks to run analyses on the DAKODA database, or write your own analysis notebooks.</p>
   </section>

@@ -415,6 +415,23 @@ footer p {
   margin-bottom: 0;
 }
 
+.card.with-icon {
+  padding-left: calc(2 * var(--space-4) + 2.75rem);
+}
+
+.card-icon {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: var(--brand-primary);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .card h3 {
   font-size: 1.125rem;
 }

@@ -12,20 +12,25 @@ title: DAKODA-Infrastruktur
 <h2>Worum geht es auf dieser Seite?</h2>
 <p>Im DAKODA-Projekt wurden automatische Annotationen von Verbstellung und Erwerbsstufen exploriert. Die DAKODA-Infrastruktur ist eine Forschungsplattform, auf der Lernerkorpora des Deutschen als L2 durchsucht, strukturierte Datensätze zu den Korpora heruntergeladen und mit den verfügbaren Metadaten analysiert werden können.</p>
 
+{% from "icons.njk" import icon %}
 <div class="cards">
-  <section class="card">
+  <section class="card with-icon">
+    {{ icon("repository") }}
     <h3><a href="/repository.de.html">Repositorium</a></h3>
     <p>Aus dem Repositorium können Sie Korpora in verschiedenen Dateiformaten herunterladen. Einige Datensätze sind nur nach einer Autorisierung zugänglich.</p>
   </section>
-  <section class="card">
+  <section class="card with-icon">
+    {{ icon("dashboard") }}
     <h3><a href="/dashboard.de.html">Dashboard</a></h3>
     <p>Über das interaktive Dashboard können Sie Daten korpusübergreifend auswerten und die Ergebnisse visualisieren.</p>
   </section>
-  <section class="card">
+  <section class="card with-icon">
+    {{ icon("metadata") }}
     <h3><a href="/metadata.de.html">Metadaten</a></h3>
     <p>Hier finden Sie das DAKODA-Metadatenschema und weitere Materialien zur Erklärung der Variablen zum Download und können alle Felder des Schemas durchsuchen.</p>
   </section>
-  <section class="card">
+  <section class="card with-icon">
+    {{ icon("notebooks") }}
     <h3><a href="/notebooks.de.html">Analyse-Rezepte</a></h3>
     <p>Mit vorbereiteten Jupyter Notebooks können Sie Analysen in der DAKODA-Datenbasis durchführen oder eigene Notebooks zur Analyse programmieren.</p>
   </section>

@@ -1,0 +1,19 @@
+{# Line icons for the cards on the landing page. Colour and size come from .card-icon in styles.css. #}
+{% macro icon(name) %}
+<svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true">
+  {%- if name == "repository" %}
+  <ellipse cx="16" cy="7.5" rx="10" ry="3.5"/>
+  <path d="M6 7.5v17c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5v-17M6 16c0 1.9 4.5 3.5 10 3.5S26 17.9 26 16"/>
+  {%- elif name == "dashboard" %}
+  <path d="M4 4v24h24M10 23v-6M16 23V9M22 23V13"/>
+  {%- elif name == "metadata" %}
+  <rect x="4" y="4" width="10" height="6" rx="1"/>
+  <rect x="18" y="13" width="10" height="6" rx="1"/>
+  <rect x="18" y="22" width="10" height="6" rx="1"/>
+  <path d="M9 10v15h9M9 16h9"/>
+  {%- elif name == "notebooks" %}
+  <rect x="5" y="4" width="22" height="24" rx="2"/>
+  <path d="M10 4v24M16.5 12.5 13.5 16l3 3.5M20.5 12.5l3 3.5-3 3.5"/>
+  {%- endif %}
+</svg>
+{% endmacro %}
