@@ -109,6 +109,12 @@ On the server, `/data/repo/restricted/` must only be accessible after a Shibbole
 
 Corpora with the availability `special restrictions` are currently not downloadable. Their files are kept in `data/repo/special_restrictions/` and are neither listed nor linked.
 
+## Updating the metadata schema
+
+The field list on the metadata pages is generated from `input/data/Dakoda_Metadata_Schema_v1.1.csv` by `input/_data/metadataSchema.js`. Categories come from the field names: `corpus_admin_name` appears under `corpus` and `admin`.
+
+To change the schema, update the `.xlsx` and `.csv` files together. For a new version with a new file name, also change the name in `.eleventy.js`, `input/_data/metadataSchema.js` and `_includes/metadata-schema.njk`.
+
 ## Publishing other files
 
 Files in `input/data/` are **not** published automatically. To make one available for download, add its path to the list in `.eleventy.js`. It is then available under `/data/<filename>`.
@@ -117,9 +123,9 @@ To add a notebook, export it as HTML (`jupyter nbconvert --to html notebook.ipyn
 
 ## Updating dependencies
 
-Run `npm audit` and `npm outdated` from time to time, then `npm audit fix` and `npm run build`, and check the site, including the interactive mindmap on the metadata page.
+Run `npm audit` and `npm outdated` from time to time, then `npm audit fix` and `npm run build`, and check the site.
 
-Do not use `npm audit fix --force`: it currently downgrades `markmap-lib` to an incompatible old version. The remaining audit reports come almost entirely from the dependencies of `markmap-lib`. That package and `markmap-view` are deprecated in favour of `@markmap/parse` and `@markmap/view`, which have a different API; see the [migration guide](https://markmap.js.org/docs/migration).
+Avoid `npm audit fix --force`: it can install incompatible versions.
 
 ## Deployment
 

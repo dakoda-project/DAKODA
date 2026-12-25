@@ -1,0 +1,310 @@
+{
+  "open": {
+    "BMAT-L2": [
+      "BMAT-L2_xmi.zip",
+      "BMAT-L2_txt.zip",
+      "BMAT-L2_meta.zip",
+      "metadata_overview_BMAT-L2_corpus.xlsx",
+      "BMAT-L2_tei.zip",
+      "BMAT-L2_exb.zip"
+    ],
+    "COGS-L2": [
+      "COGS-L2_xmi.zip",
+      "COGS-L2_txt.zip",
+      "COGS-L2_meta.zip",
+      "metadata_overview_COGS-L2_corpus.xlsx",
+      "COGS-L2_tei.zip",
+      "COGS-L2_exb.zip"
+    ],
+    "DIGS-L2": [
+      "DIGS-L2_xmi.zip",
+      "DIGS-L2_txt.zip",
+      "DIGS-L2_meta.zip",
+      "metadata_overview_DIGS-L2_corpus.xlsx",
+      "DIGS-L2_tei.zip",
+      "DIGS-L2_exb.zip"
+    ],
+    "FA-ESSA-L2": [
+      "FA-ESSA-L2_xmi.zip",
+      "FA-ESSA-L2_txt.zip",
+      "FA-ESSA-L2_meta.zip",
+      "metadata_overview_FA-ESSA-L2_corpus.xlsx",
+      "FA-ESSA-L2_tei.zip",
+      "FA-ESSA-L2_exb.zip"
+    ],
+    "FA-GBWT-L2": [
+      "FA-GBWT-L2_xmi.zip",
+      "FA-GBWT-L2_txt.zip",
+      "FA-GBWT-L2_meta.zip",
+      "metadata_overview_FA-GBWT-L2_corpus.xlsx",
+      "FA-GBWT-L2_tei.zip",
+      "FA-GBWT-L2_exb.zip"
+    ],
+    "FA-GPPT-L2": [
+      "FA-GPPT-L2_xmi.zip",
+      "FA-GPPT-L2_txt.zip",
+      "FA-GPPT-L2_meta.zip",
+      "metadata_overview_FA-GPPT-L2_corpus.xlsx",
+      "FA-GPPT-L2_tei.zip",
+      "FA-GPPT-L2_exb.zip"
+    ],
+    "FA-KAND-L2": [
+      "FA-KAND-L2_xmi.zip",
+      "FA-KAND-L2_txt.zip",
+      "FA-KAND-L2_meta.zip",
+      "metadata_overview_FA-KAND-L2_corpus.xlsx",
+      "FA-KAND-L2_tei.zip",
+      "FA-KAND-L2_exb.zip"
+    ],
+    "FA-KOEX-L2": [
+      "FA-KOEX-L2_xmi.zip",
+      "FA-KOEX-L2_txt.zip",
+      "FA-KOEX-L2_meta.zip",
+      "metadata_overview_FA-KOEX-L2_corpus.xlsx",
+      "FA-KOEX-L2_tei.zip",
+      "FA-KOEX-L2_exb.zip"
+    ],
+    "FA-SUMM-L2": [
+      "FA-SUMM-L2_xmi.zip",
+      "FA-SUMM-L2_txt.zip",
+      "FA-SUMM-L2_meta.zip",
+      "metadata_overview_FA-SUMM-L2_corpus.xlsx",
+      "FA-SUMM-L2_tei.zip",
+      "FA-SUMM-L2_exb.zip"
+    ],
+    "FA-WHIG-L2": [
+      "FA-WHIG-L2_xmi.zip",
+      "FA-WHIG-L2_txt.zip",
+      "FA-WHIG-L2_meta.zip",
+      "metadata_overview_FA-WHIG-L2_corpus.xlsx",
+      "FA-WHIG-L2_tei.zip",
+      "FA-WHIG-L2_exb.zip"
+    ],
+    "MERL-L2": [
+      "MERL-L2_xmi.zip",
+      "MERL-L2_txt.zip",
+      "MERL-L2_meta.zip",
+      "metadata_overview_MERL-L2_corpus.xlsx",
+      "MERL-L2_tei.zip",
+      "MERL-L2_exb.zip"
+    ],
+    "OSNA-L1": [
+      "OSNA-L1_xmi.zip",
+      "OSNA-L1_txt.zip",
+      "OSNA-L1_meta.zip",
+      "metadata_overview_OSNA-L1_corpus.xlsx",
+      "OSNA-L1_tei.zip",
+      "OSNA-L1_exb.zip"
+    ],
+    "OSNA-L2": [
+      "OSNA-L2_xmi.zip",
+      "OSNA-L2_txt.zip",
+      "OSNA-L2_meta.zip",
+      "metadata_overview_OSNA-L2_corpus.xlsx",
+      "OSNA-L2_tei.zip",
+      "OSNA-L2_exb.zip"
+    ],
+    "OSNA-Lx": [
+      "OSNA-Lx_xmi.zip",
+      "OSNA-Lx_txt.zip",
+      "OSNA-Lx_meta.zip",
+      "metadata_overview_OSNA-Lx_corpus.xlsx",
+      "OSNA-Lx_tei.zip",
+      "OSNA-Lx_exb.zip"
+    ],
+    "PETE-L1": [
+      "PETE-L1_xmi.zip",
+      "PETE-L1_txt.zip",
+      "PETE-L1_meta.zip",
+      "metadata_overview_PETE-L1_corpus.xlsx",
+      "PETE-L1_tei.zip",
+      "PETE-L1_exb.zip"
+    ],
+    "PETE-L2": [
+      "PETE-L2_xmi.zip",
+      "PETE-L2_txt.zip",
+      "PETE-L2_meta.zip",
+      "metadata_overview_PETE-L2_corpus.xlsx",
+      "PETE-L2_tei.zip",
+      "PETE-L2_exb.zip"
+    ],
+    "RUEG-HL": [
+      "RUEG-HL_xmi.zip",
+      "RUEG-HL_txt.zip",
+      "RUEG-HL_meta.zip",
+      "metadata_overview_RUEG-HL_corpus.xlsx",
+      "RUEG-HL_tei.zip",
+      "RUEG-HL_exb.zip"
+    ],
+    "RUEG-L1": [
+      "RUEG-L1_xmi.zip",
+      "RUEG-L1_txt.zip",
+      "RUEG-L1_meta.zip",
+      "metadata_overview_RUEG-L1_corpus.xlsx",
+      "RUEG-L1_tei.zip",
+      "RUEG-L1_exb.zip"
+    ],
+    "RUEG-Lx": [
+      "RUEG-Lx_xmi.zip",
+      "RUEG-Lx_txt.zip",
+      "RUEG-Lx_meta.zip",
+      "metadata_overview_RUEG-Lx_corpus.xlsx",
+      "RUEG-Lx_tei.zip",
+      "RUEG-Lx_exb.zip"
+    ]
+  },
+  "restricted": {
+    "AUGS-L2": [
+      "AUGS-L2_xmi.zip",
+      "AUGS-L2_txt.zip",
+      "AUGS-L2_meta.zip",
+      "metadata_overview_AUGS-L2_corpus.xlsx",
+      "AUGS-L2_tei.zip",
+      "AUGS-L2_exb.zip"
+    ],
+    "BELD-L2": [
+      "BELD-L2_xmi.zip",
+      "BELD-L2_txt.zip",
+      "BELD-L2_meta.zip",
+      "metadata_overview_BELD-L2_corpus.xlsx",
+      "BELD-L2_tei.zip",
+      "BELD-L2_exb.zip"
+    ],
+    "CDGE-L2": [
+      "CDGE-L2_xmi.zip",
+      "CDGE-L2_txt.zip",
+      "CDGE-L2_meta.zip",
+      "metadata_overview_CDGE-L2_corpus.xlsx",
+      "CDGE-L2_tei.zip",
+      "CDGE-L2_exb.zip"
+    ],
+    "CDPL-L2": [
+      "CDPL-L2_xmi.zip",
+      "CDPL-L2_txt.zip",
+      "CDPL-L2_meta.zip",
+      "metadata_overview_CDPL-L2_corpus.xlsx",
+      "CDPL-L2_tei.zip",
+      "CDPL-L2_exb.zip"
+    ],
+    "DISH-L2": [
+      "DISH-L2_xmi.zip",
+      "DISH-L2_txt.zip",
+      "DISH-L2_meta.zip",
+      "metadata_overview_DISH-L2_corpus.xlsx",
+      "DISH-L2_tei.zip",
+      "DISH-L2_exb.zip"
+    ],
+    "DISK-L2": [
+      "DISK-L2_xmi.zip",
+      "DISK-L2_txt.zip",
+      "DISK-L2_meta.zip",
+      "metadata_overview_DISK-L2_corpus.xlsx",
+      "DISK-L2_tei.zip",
+      "DISK-L2_exb.zip"
+    ],
+    "DIWT-L2": [
+      "DIWT-L2_xmi.zip",
+      "DIWT-L2_txt.zip",
+      "DIWT-L2_meta.zip",
+      "metadata_overview_DIWT-L2_corpus.xlsx",
+      "DIWT-L2_tei.zip",
+      "DIWT-L2_exb.zip"
+    ],
+    "DUO-L2": [
+      "DUO-L2_xmi.zip",
+      "DUO-L2_txt.zip",
+      "DUO-L2_meta.zip",
+      "metadata_overview_DUO-L2_corpus.xlsx",
+      "DUO-L2_tei.zip",
+      "DUO-L2_exb.zip"
+    ],
+    "KLP1-L2": [
+      "KLP1-L2_xmi.zip",
+      "KLP1-L2_txt.zip",
+      "KLP1-L2_meta.zip",
+      "metadata_overview_KLP1-L2_corpus.xlsx",
+      "KLP1-L2_tei.zip",
+      "KLP1-L2_exb.zip"
+    ],
+    "KLP1-Lx": [
+      "KLP1-Lx_xmi.zip",
+      "KLP1-Lx_txt.zip",
+      "KLP1-Lx_meta.zip",
+      "metadata_overview_KLP1-Lx_corpus.xlsx",
+      "KLP1-Lx_tei.zip",
+      "KLP1-Lx_exb.zip"
+    ],
+    "KOKO-L1": [
+      "KOKO-L1_xmi.zip",
+      "KOKO-L1_txt.zip",
+      "KOKO-L1_meta.zip",
+      "metadata_overview_KOKO-L1_corpus.xlsx",
+      "KOKO-L1_tei.zip",
+      "KOKO-L1_exb.zip"
+    ],
+    "KOKO-Lx": [
+      "KOKO-Lx_xmi.zip",
+      "KOKO-Lx_txt.zip",
+      "KOKO-Lx_meta.zip",
+      "metadata_overview_KOKO-Lx_corpus.xlsx",
+      "KOKO-Lx_tei.zip",
+      "KOKO-Lx_exb.zip"
+    ],
+    "LEON-L1": [
+      "LEON-L1_xmi.zip",
+      "LEON-L1_txt.zip",
+      "LEON-L1_meta.zip",
+      "metadata_overview_LEON-L1_corpus.xlsx",
+      "LEON-L1_tei.zip",
+      "LEON-L1_exb.zip"
+    ],
+    "LEON-L2": [
+      "LEON-L2_xmi.zip",
+      "LEON-L2_txt.zip",
+      "LEON-L2_meta.zip",
+      "metadata_overview_LEON-L2_corpus.xlsx",
+      "LEON-L2_tei.zip",
+      "LEON-L2_exb.zip"
+    ],
+    "MULT-L1": [
+      "MULT-L1_xmi.zip",
+      "MULT-L1_txt.zip",
+      "MULT-L1_meta.zip",
+      "metadata_overview_MULT-L1_corpus.xlsx",
+      "MULT-L1_tei.zip",
+      "MULT-L1_exb.zip"
+    ],
+    "MULT-Lx": [
+      "MULT-Lx_xmi.zip",
+      "MULT-Lx_txt.zip",
+      "MULT-Lx_meta.zip",
+      "metadata_overview_MULT-Lx_corpus.xlsx",
+      "MULT-Lx_tei.zip",
+      "MULT-Lx_exb.zip"
+    ],
+    "SWIK-L1": [
+      "SWIK-L1_xmi.zip",
+      "SWIK-L1_txt.zip",
+      "SWIK-L1_meta.zip",
+      "metadata_overview_SWIK-L1_corpus.xlsx",
+      "SWIK-L1_tei.zip",
+      "SWIK-L1_exb.zip"
+    ],
+    "SWIK-L2": [
+      "SWIK-L2_xmi.zip",
+      "SWIK-L2_txt.zip",
+      "SWIK-L2_meta.zip",
+      "metadata_overview_SWIK-L2_corpus.xlsx",
+      "SWIK-L2_tei.zip",
+      "SWIK-L2_exb.zip"
+    ],
+    "SWIK-Lx": [
+      "SWIK-Lx_xmi.zip",
+      "SWIK-Lx_txt.zip",
+      "SWIK-Lx_meta.zip",
+      "metadata_overview_SWIK-Lx_corpus.xlsx",
+      "SWIK-Lx_tei.zip",
+      "SWIK-Lx_exb.zip"
+    ]
+  }
+}

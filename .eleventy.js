@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const loadCorpora = require("./input/_data/corpora.js");
+const loadMetadataSchema = require("./input/_data/metadataSchema.js");
 
 module.exports = function (eleventyConfig) {
   [
@@ -12,22 +13,11 @@ module.exports = function (eleventyConfig) {
     // input/data is NOT copied as a whole: only the files listed here are public.
     "input/data/corpora.json",
     "input/data/Dakoda_Metadata_Schema_v1.1.csv",
-    "input/data/Dakoda_Metadata_Schema_v1.1.xlsx",
-    "input/data/metadata-schema-mindmap.md"
+    "input/data/Dakoda_Metadata_Schema_v1.1.xlsx"
     // Corpus files (input/data/repo) are only linked, see input/data/downloads.json.
     // They are copied to the server separately.
   ].forEach(entry => eleventyConfig.addPassthroughCopy(entry));
   eleventyConfig.addPassthroughCopy({ "input/static/_redirects": "_redirects" });
-  
-  eleventyConfig.addPassthroughCopy({
-    "node_modules/d3/dist/d3.min.js": "vendor/d3.min.js",
-  });
-  eleventyConfig.addPassthroughCopy({
-    "node_modules/markmap-lib/dist/browser/index.iife.js": "vendor/markmap-lib.min.js",
-  });
-  eleventyConfig.addPassthroughCopy({
-    "node_modules/markmap-view/dist/browser/index.js": "vendor/markmap-view.min.js",
-  });
 
   eleventyConfig.addFilter("slugifyCorpus", function (value) {
     return value
@@ -42,6 +32,9 @@ module.exports = function (eleventyConfig) {
     const clean = trimmed.replace(/\s+\S*$/, "");
     return clean + "...";
   });
+
+  // Field list on the metadata pages, generated from the schema CSV
+  eleventyConfig.addGlobalData("metadataSchema", loadMetadataSchema);
 
   eleventyConfig.addLayoutAlias("base", "layouts/base.njk");
 

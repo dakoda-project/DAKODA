@@ -244,85 +244,117 @@ section h3 {
   color: #1565c0;
 }
 
-/* Metadata Page Styles */
-.mindmap-wrapper {
-  margin: 20px 0;
-}
+/* Metadata page: schema list */
+.schema { max-width: 1000px; }
+.schema h1 { margin: 0 0 0.25rem; }
+.schema > p { margin: 0; }
+.schema [hidden] { display: none; }
+.schema > .schema-links { margin-top: 0.5rem; }
+.schema-links a { margin-left: 0.6rem; }
 
-#markmap {
-  width: 100%;
-  height: 600px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  background: white;
-  transform: scale(0.85);
-  transform-origin: top left;
-}
-
-#markmap text {
-  font-size: 13px;
-}
-
-.controls {
-  margin: 15px 0;
+.schema-bar {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
   align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0 0.75rem;
 }
-
-.btn {
-  padding: 8px 16px;
-  background: #1976d2;
-  color: white;
-  border: none;
-  border-radius: 4px;
+.schema-bar input {
+  flex: 1;
+  min-width: 14rem;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  border: 1px solid #9aa5b1;
+  border-radius: 6px;
+}
+.schema-bar button {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  color: #2c3e50;
+  background: #fff;
+  border: 1px solid #9aa5b1;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
-  transition: background 0.3s ease;
 }
+.schema-bar button:hover { background: #f1f5f9; }
+.schema-bar > span { min-width: 6rem; text-align: right; color: #5b6773; }
 
-.btn:hover {
-  background: #1565c0;
+.schema-list {
+  margin-top: 0.75rem;
+  border: 1px solid #d5dbe1;
+  border-radius: 6px;
+  overflow: hidden;
 }
+.schema details,
+.schema details[open] {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.schema .schema-group:not(:first-child) { border-top: 1px solid #d5dbe1; }
 
-.error {
-  background: #ffebee;
-  border-left: 4px solid #d32f2f;
-  padding: 15px;
-  border-radius: 4px;
-  color: #d32f2f;
+.schema summary {
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #2c3e50;
 }
+.schema summary::-webkit-details-marker { display: none; }
+.schema summary:hover { background: #f1f5f9; }
+.schema summary:focus-visible { outline: 2px solid #1976d2; outline-offset: -2px; }
+.schema summary::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid #5b6773;
+  border-width: 0 2px 2px 0;
+  transition: none;
+}
+.schema details:not([open]) > summary::before { transform: translateY(-0.12rem) rotate(-45deg); }
+.schema details[open] > summary::before { transform: translateY(-0.2rem) rotate(45deg); }
 
-.metadata-download-container {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 10px;
+.schema-name { font-weight: 600; }
+.schema-hint {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: #5b6773;
 }
+.schema-group[open] > summary .schema-hint { visibility: hidden; }
+.schema-count { margin-left: auto; font-size: 0.875rem; color: #5b6773; }
+.schema-group[open] > summary { background: #e9eff5; }
+.schema-subgroup > summary { padding-left: 2rem; font-size: 0.95rem; border-top: 1px solid #e8ecf0; }
+.schema-subgroup[open] > summary { background: #f6f8fa; }
 
-.metadata-download-link {
-  padding: 8px 16px;
-  background: #1976d2;
-  color: white;
-  text-decoration: none;
-  border-radius: 4px;
-  transition: background 0.3s ease;
-  display: inline-block;
+.schema-field {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.1rem 1.5rem;
+  padding: 0.5rem 0.9rem 0.5rem 2rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  border-top: 1px solid #e8ecf0;
 }
-
-.metadata-download-link:hover {
-  background: #1565c0;
-}
+.schema-subgroup .schema-field { padding-left: 3.1rem; }
+.schema-field p { margin: 0; }
+.schema-field code { display: block; font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere; }
+.schema-prefix { font-weight: 400; color: #5b6773; }
+.schema-note { color: #5b6773; overflow-wrap: anywhere; }
+.schema-empty { margin: 0; padding: 0.75rem 0.9rem; }
 
 @media (max-width: 768px) {
-  .controls {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  #markmap {
-    height: 600px;
-  }
+  .schema-field { grid-template-columns: 1fr; }
+  .schema-field,
+  .schema-subgroup > summary { padding-left: 1.4rem; }
+  .schema-subgroup .schema-field { padding-left: 1.8rem; }
+  .schema-hint { visibility: hidden; }
 }
 
 /* Reduce top margin of h2 inside main */

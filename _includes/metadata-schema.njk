@@ -1,0 +1,75 @@
+{# Metadata page content. Expects "lang" ("de" or "en"); data from input/_data/metadataSchema.js #}
+{% set text = {
+  de: {
+    title: "DAKODA-Metadatenschema",
+    intro: "Alle Felder des Schemas mit Beschreibung und zulässigen Werten.",
+    download: "Schema herunterladen",
+    search: "Feld, Beschreibung oder Wert suchen",
+    expand: "Alle aufklappen", collapse: "Alle zuklappen",
+    fields: "Felder", repeatable: "wiederholbar", noMatch: "Keine passenden Felder gefunden."
+  },
+  en: {
+    title: "DAKODA Metadata Scheme",
+    intro: "All fields of the scheme with their description and permitted values.",
+    download: "Download the scheme",
+    search: "Search by field, description or value",
+    expand: "Expand all", collapse: "Collapse all",
+    fields: "fields", repeatable: "repeatable", noMatch: "No matching fields found."
+  }
+}[lang] %}
+
+{% macro fieldRow(field, lang, repeatable) %}
+<div class="schema-field">
+  <div>
+    <code><span class="schema-prefix">{{ field.prefix }}</span><wbr>{{ field.rest }}</code>
+    {% if lang == "de" and field.short %}<span class="schema-note">{{ field.short }}</span>{% endif %}
+  </div>
+  <div>
+    <p>{{ field[lang] }}</p>
+    <p class="schema-note">{{ field.values }}{% if field.repeatable == "yes" %}{{ " · " if field.values }}{{ repeatable }}{% endif %}</p>
+  </div>
+</div>
+{% endmacro %}
+
+<div class="schema" id="schema">
+  <h1>{{ text.title }}</h1>
+  <p>{{ text.intro }}</p>
+  <p class="schema-links">
+    {{ text.download }}:
+    <a href="/data/Dakoda_Metadata_Schema_v1.1.xlsx" download>Excel (.xlsx)</a>
+    <a href="/data/Dakoda_Metadata_Schema_v1.1.csv" download>CSV (.csv)</a>
+    <a href="https://github.com/dakoda-project/xmlmetadata" target="_blank" rel="noopener">GitHub</a>
+  </p>
+
+  {# Shown by js/schema.js; without JavaScript the list still opens and closes #}
+  <div class="schema-bar" hidden>
+    <input type="search" id="schemaSearch" placeholder="{{ text.search }}" aria-label="{{ text.search }}">
+    <button type="button" id="schemaToggle" data-expand="{{ text.expand }}" data-collapse="{{ text.collapse }}">{{ text.expand }}</button>
+    <span role="status"><span id="schemaCount">{{ metadataSchema.count }}</span> {{ text.fields }}</span>
+  </div>
+
+  <div class="schema-list">
+    {% for group in metadataSchema.groups %}
+    <details class="schema-group">
+      <summary>
+        <span class="schema-name">{{ group.name }}</span>
+        <span class="schema-hint">{% for sub in group.subgroups %}{{ sub.name }}{{ ", " if not loop.last }}{% endfor %}</span>
+        <span class="schema-count">{{ group.count }}</span>
+      </summary>
+      {% for field in group.fields %}{{ fieldRow(field, lang, text.repeatable) }}{% endfor %}
+      {% for sub in group.subgroups %}
+      <details class="schema-subgroup">
+        <summary>
+          <span class="schema-name">{{ sub.name }}</span>
+          <span class="schema-count">{{ sub.fields.length }}</span>
+        </summary>
+        {% for field in sub.fields %}{{ fieldRow(field, lang, text.repeatable) }}{% endfor %}
+      </details>
+      {% endfor %}
+    </details>
+    {% endfor %}
+    <p class="schema-empty" id="schemaEmpty" hidden>{{ text.noMatch }}</p>
+  </div>
+</div>
+
+<script src="/js/schema.js" defer></script>
