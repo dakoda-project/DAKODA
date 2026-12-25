@@ -1,5 +1,6 @@
+{% set pageLang = 'en' if '.en.html' in page.url else 'de' %}
 <!DOCTYPE html>
-<html lang="{{ 'en' if '.en.html' in page.url else 'de' }}">
+<html lang="{{ pageLang }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -10,10 +11,10 @@
   <header class="site-header">
     <div class="header-content">
       <div class="branding">
-        <a href="index.de.html" title="Zur Startseite">
+        <a href="/index.{{ pageLang }}.html" title="{{ 'Home' if pageLang == 'en' else 'Zur Startseite' }}">
           <img src="/css/img/logo.png" alt="DAKODA Logo" class="logo" />
         </a>
-        <h1 class="site-title"><span>DAKODA-Infrastruktur</span></h1>
+        <div class="site-title">{{ 'DAKODA Infrastructure' if pageLang == 'en' else 'DAKODA-Infrastruktur' }}</div>
       </div>
 
       <div class="header-actions">
@@ -32,21 +33,16 @@
     <button id="toggleSidebar" title="Collapse Sidebar">⇤</button>
   </div>
     <ul>
-    <li><a href="/index.de.html">Home</a></li>
-    <li><a href="/repository.de.html">Repositorium</a></li>
-    <li><a href="/dashboard.de.html">Dashboard</a></li>
-    <li><a href="/metadata.de.html">Metadaten</a></li>
-    <li><a href="/notebooks.de.html">Analyse-Rezepte</a></li>
-    <!-- New menu items -->
-    <li><a href="/use.de.html">Nutzungshinweise</a></li>
-    <li><a href="/docs.de.html">Verbstellungsanalysen</a></li>
-    <li><a href="https://project.dakoda.org" target="_blank" rel="noopener noreferrer">Über DAKODA <span aria-label="Externer Link">⤴</span></a></li>
+    {% for item in navigation[pageLang] %}
+    {% set here = page.url == item.url or (item.section and page.url.startsWith(item.section)) %}
+    <li><a href="{{ item.url }}"{% if here %} aria-current="page"{% endif %}{% if item.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.label }}{% if item.external %} <span aria-label="{{ 'external link' if pageLang == 'en' else 'Externer Link' }}">⤴</span>{% endif %}</a></li>
+    {% endfor %}
   </ul>
 </aside>
 
-    <section class="main-content">
+    <main class="main-content">
       {{ content | safe }}
-    </section>
+    </main>
   </div>
 
   <footer>

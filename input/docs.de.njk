@@ -4,20 +4,19 @@ permalink: docs.de.html
 title: Verbstellungsanalysen
 ---
 
-<main>
-  <section class="intro">
+  <section>
     <h1>Verbstellungsanalysen</h1>
     <p>Im DAKODA‑Projekt wurden automatische Annotationen von Verbstellung und Erwerbsstufen in Lernertexten des Deutschen als L2 exploriert. 
     Die DAKODA‑Infrastruktur ermöglicht die Erkundung und Analyse annotierter Datensätze in standardisierten Formaten (CAS) über mehrere Korpora hinweg.</p>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Workflow in DAKODA</h2>
     <p>Auf dieser Seite stellen wir die Grundlagen der Verbstellungsanalyse im DAKODA‑Projekt dar. 
     Details zu den einzelnen Verfahren zur Qualitätsprüfung und zu den technischen Schritten finden Sie in den verlinkten Referenzen.</p>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Erwerbsstufenannotationen in DAKODA</h2>
     <p>Um die DAKODA‑Daten für projektinterne Analysen und die spätere Bereitstellung in der Korpus‑Infrastruktur zu annotieren, wurde folgender Workflow verwendet:</p>
     <ol>
@@ -30,19 +29,19 @@ title: Verbstellungsanalysen
     </ol>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Manuelle Annotation mit Stufentags</h2>
     <p>Zur Überprüfung der automatischen Zuweisung der Erwerbsstufen annotierten Mitarbeiter:innen des DAKODA‑Projekts in mehreren Annotationsexperimenten die unterschiedlichen Verbstellungstypen gemäß der im Projekt erarbeiteten DAKODA‑Spezifikationen auf einer Datenauswahl der Lernerkorpora MERLIN (Winiewski et al. 2013) und (Wisniewski et al. 2022) mit anschließender Überprüfung des Inter‑Annotator Agreements.</p>
     <p>Die Annotationsexperimente dienten zunächst dazu, zu messen, inwieweit menschliche Annotator:innen in der Analyse von Verbstellung übereinstimmten. Da Lernersprache oft ambig oder unterspezifiziert ist, wurden bei der Annotation von Verbstufen durch menschliche Annotator:innen jeweils auch minimale Zielhypothesen erstellt, um auf Grundlage der auf der Lernerspur annotierten Erwerbsstufe als Interpretationsebene transparent zu machen.</p>
     <p>Weiterhin dienten die manuellen Annotationen als Goldstandard für die Beurteilung der Qualität der explorierten Verfahren.</p>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Automatisierte Erwerbsstufenannotation</h2>
     <p>Die Konzeption der automatisierten Erwerbsstufenannotationen besteht aus einem regelbasierten Verfahren mit Merkmalen automatischer Dependenzparses, um finiten Verben im lernersprachlichen Datenmaterial einen oder mehrere Stellungstypen zuzuweisen. Mit den manuell erstellten Regeln wurden die Daten im nächsten Schritt automatisch mit syntaktischen Dependenzen annotiert, die geparsten Teil‑Sätze regelbasiert in das topologische Satzmodell einsortiert und auf diesem nach den DAKODA‑Spezifikationen den Erwerbsstufen zugeordnet.</p>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Annotationen von lernersprachlichen Daten</h2>
     <p>Um ein automatisiertes Erwerbsstufenannotationsverfahren zu entwickeln, wurden im Projektverlauf mehrere Ansätze verfolgt. Die grundlegende Herausforderung besteht darin, dass lernersprachliche Daten von Zielsprachdaten abweichen, sodass bestehende Analyse‑Instrumente (z. B. automatische Parser oder POS‑Tagger) nicht zuverlässig auf Lernerdaten anwendbar sind. Oft werden in Einzelstudien aufwändige manuelle Verfahren für POS‑Tagging oder Parsing eingesetzt.</p>
     <p>Zunächst wurden unterschiedliche minimale Zielhypothesen generiert. Die in DAKODA erstellten Zielhypothesen basieren auf verschiedenen Verfahren: Die mit <a href="https://huggingface.co/docs/transformers/model_doc/mbart">mBART</a> generierte Zielhypothese wird durch eine KI‑basierte automatische Übersetzungsmethode erzeugt, bei der vorhandene Abweichungen in wohlgeformte Teil‑Sätze korrigiert werden (GEC = Grammatical Error Correction). Eine zweite Zielhypothese wird durch <a href="https://github.com/NLP2CT/TransGEC">TransGEC</a> generiert und eine dritte Zielhypothese basiert auf dem Mistral‑Modell.</p>
@@ -50,4 +49,3 @@ title: Verbstellungsanalysen
     <p>Beide Ansätze erwiesen sich in der Praxis nicht deutlich besser als eine direkte Analyse auf der Lernerspur. Die DAKODA‑Daten enthalten dennoch die amalgamierten Parses und die generierten Zielhypothesen zu Dokumentationszwecken und ermöglichen weitere Analysen. Die Zielhypothesen stellen zudem eine orthographisch korrekte Normalisierungsebene dar. Da sie mit dem gleichen regelbasierten Verfahren wie die Lernerspur in Hinsicht auf Erwerbsstufen annotiert wurden, ermöglichen sie einen Vergleich der erkannten Verbstellung zwischen finiten Verbtokens auf der Lernerspur und der Zielhypothese.</p>
     <p><strong>Hinweis:</strong> Die in den DAKODA‑Annotationen und im Dashboard angezeigten Erwerbsstufenannotationen sind das Ergebnis der oben skizzierten explorativen Erschließung und können weiterhin Fehler enthalten.</p>
   </section>
-</main>

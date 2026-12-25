@@ -4,33 +4,28 @@ permalink: notebooks.de.html
 title: Notizbücher – DAKODA Infrastruktur
 ---
 
-<h2>Beispielhafte Jupyter-Notebooks</h2>
+<h1>Beispielhafte Jupyter-Notebooks</h1>
 
 <p>Dieser Abschnitt bietet exemplarische Jupyter-Notebooks, die zeigen, wie CAS-Daten (.xmi-Dateien) aus unseren Korpora programmgesteuert untersucht werden können.</p>
 
-<p>Die Notebooks demonstrieren die schrittweise Analyse von Lernerdaten der DAKODA-Datenbasis.
+<p>Die Notebooks demonstrieren die schrittweise Analyse von Lernerdaten der DAKODA-Datenbasis.</p>
 
-<section class="grid-area">
-  <div class="highlight-grid">
-    <div class="highlight-card">
-      <h3>Verbstellung im Deutschen als L2</h3>
-      <p>Analyse von Verbend- und Verbzweitstellungen über verschiedene Korpora hinweg. Enthält Baumvisualisierungen und Token-Frequenzanalysen.</p>
-      <button class="cta-button" disabled>Demnächst verfügbar</button>
-    </div>
+<div class="cards three">
+  <section class="card">
+    <h3><a href="https://github.com/dakoda-project/analysis-recipes/blob/main/3-2_Dakoda_Stage_Stats.ipynb" target="_blank" rel="noopener">Erwerbsstufen im Korpusvergleich</a></h3>
+    <p>Anteile der Verbstellungstypen (SVO, ADV, SEP, INV, VEND) in MERLIN, SWIKO und Kolipsi vergleichen, auch gefiltert nach GER-Niveau. Mit Balkendiagrammen.</p>
+  </section>
+  <section class="card">
+    <h3><a href="https://github.com/dakoda-project/analysis-recipes/blob/main/3-1_Dakoda_Belege.ipynb" target="_blank" rel="noopener">Belege für Erwerbsstufen finden</a></h3>
+    <p>Lernertexte nach annotierten Erwerbsstufen filtern, z. B. mit mindestens fünf Verbendstellungen, und die Annotationen im Text farbig anzeigen.</p>
+  </section>
+  <section class="card">
+    <h3><a href="https://github.com/dakoda-project/analysis-recipes/blob/main/2-3_CAS_low_level_access.ipynb" target="_blank" rel="noopener">Direkter Zugriff auf CAS-Daten</a></h3>
+    <p>Token, Lemmata, Wortarten und Erwerbsstufen direkt aus den CAS-Daten auslesen, z. B. um die häufigsten finiten Verben zu ermitteln.</p>
+  </section>
+</div>
 
-    <div class="highlight-card">
-      <h3>Vergleich von Korpora nach Modalität</h3>
-      <p>Aggregation von Lernerkorpora nach Modalität und Aufgabenart. Visualisierung der Verteilung mittels Balken- und Kreisdiagrammen.</p>
-      <button class="cta-button" disabled>Demnächst verfügbar</button>
-    </div>
-
-    <div class="highlight-card">
-      <h3>Benutzerdefinierte CAS-Abfragen</h3>
-      <p>Laden von .xmi-Dateien, Extraktion von Annotationen und Erstellung eigener Datensätze aus annotierten Korpora.</p>
-      <button class="cta-button" disabled>Demnächst verfügbar</button>
-    </div>
-  </div>
-</section>
+<p>Alle Notebooks und eine Installationsanleitung finden Sie im <a href="https://github.com/dakoda-project/analysis-recipes" target="_blank" rel="noopener">GitHub-Repositorium „analysis-recipes“</a>.</p>
 
 <h2>Beispiel für ausgeführtes Jupyter-Notebook</h2>
-<iframe src="/notebooks/2-2_Complexity_Analysis.html" width="100%" height="800" class="notebook-frame"></iframe>
+<iframe src="/notebooks/2-2_Complexity_Analysis.html" title="Beispiel-Notebook" width="100%" height="800" class="notebook-frame"></iframe>

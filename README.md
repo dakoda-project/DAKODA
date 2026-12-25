@@ -32,6 +32,7 @@ input/                    Pages: *.de.njk (German) and *.en.njk (English)
 input/repository/         Template for the corpus detail pages
 input/_data/corpora.js    Turns corpora.json into corpus pages and download links
 input/data/               Corpus metadata, metadata schema, display names
+input/data/navigation.json  Navigation menu, German and English
 input/data/downloads.json  List of the corpus files on the server
 input/data/repo/          Optional local copy of the corpus files (not in Git)
 input/notebooks/          Notebooks exported as HTML
@@ -42,9 +43,17 @@ _site/                    Generated site (not in Git, do not edit)
 
 ## Editing pages
 
-Most pages exist in two versions, for example `input/docs.de.njk` and `input/docs.en.njk`. Always change both. The output path is set by `permalink` at the top of each file and must end in `.de.html` or `.en.html`; the language switch and the page language depend on it.
+Most pages exist in two versions, for example `input/docs.de.njk` and `input/docs.en.njk`. The German version is the master: change it first, then update the English one to the same structure. The output path is set by `permalink` at the top of each file and must end in `.de.html` or `.en.html`; the language switch and the page language depend on it.
 
-New pages also need a link in the navigation in `_includes/layouts/base.njk`.
+New pages also need an entry in the navigation menu, for both languages, in `input/data/navigation.json`.
+
+### Layout and styles
+
+All styles are in `input/css/styles.css`. To keep the pages consistent:
+
+- Start each page with one `<h1>`, and use `<h2>` for sections. Spacing between headings, paragraphs and lists is automatic.
+- Use the existing components: `.cards` with `.card` for groups of links, `.notice` for an important message and `.button` for the main action of a page.
+- Avoid inline styles and new box styles. If you do need new CSS, use the variables at the top of the file for spacing, text sizes and colours.
 
 ## Adding a corpus
 

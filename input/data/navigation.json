@@ -1,0 +1,74 @@
+{
+  "de": [
+    {
+      "label": "Home",
+      "url": "/index.de.html"
+    },
+    {
+      "label": "Repositorium",
+      "url": "/repository.de.html",
+      "section": "/repository/"
+    },
+    {
+      "label": "Dashboard",
+      "url": "/dashboard.de.html"
+    },
+    {
+      "label": "Metadaten",
+      "url": "/metadata.de.html"
+    },
+    {
+      "label": "Analyse-Rezepte",
+      "url": "/notebooks.de.html"
+    },
+    {
+      "label": "Nutzungshinweise",
+      "url": "/use.de.html"
+    },
+    {
+      "label": "Verbstellungsanalysen",
+      "url": "/docs.de.html"
+    },
+    {
+      "label": "Über DAKODA",
+      "url": "https://project.dakoda.org",
+      "external": true
+    }
+  ],
+  "en": [
+    {
+      "label": "Home",
+      "url": "/index.en.html"
+    },
+    {
+      "label": "Repository",
+      "url": "/repository.en.html",
+      "section": "/repository/"
+    },
+    {
+      "label": "Dashboard",
+      "url": "/dashboard.en.html"
+    },
+    {
+      "label": "Metadata",
+      "url": "/metadata.en.html"
+    },
+    {
+      "label": "Analysis recipes",
+      "url": "/notebooks.en.html"
+    },
+    {
+      "label": "How to use",
+      "url": "/use.en.html"
+    },
+    {
+      "label": "Verb placement",
+      "url": "/docs.en.html"
+    },
+    {
+      "label": "About DAKODA",
+      "url": "https://project.dakoda.org",
+      "external": true
+    }
+  ]
+}

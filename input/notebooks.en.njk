@@ -4,33 +4,28 @@ permalink: notebooks.en.html
 title: Notebooks – DAKODA Infrastructure
 ---
 
-<h2>Example Jupyter Notebooks</h2>
+<h1>Example Jupyter Notebooks</h1>
 
 <p>This section provides exemplary Jupyter notebooks demonstrating how to programmatically explore CAS-data (.xmi files) from our corpora.</p>
 
-<p>Each notebook will show:</p>
-<ul>
-  <li>How to query data using Python</li>
-  <li>How to extract annotations from CAS (.xmi)</li>
-  <li>How to visualize linguistic features and learner progress</li>
-</ul>
+<p>The notebooks demonstrate the step-by-step analysis of learner data from the DAKODA database.</p>
 
-<div class="highlight-area">
-  <div class="card highlight-card">
-    <h3>Verb Placement in Learner German</h3>
-    <p>Analyze verb-final and verb-second constructions across corpora. Includes tree visualizations and token frequency analysis.</p>
-    <button class="cta-button" disabled>Coming Soon</button>
-  </div>
-
-  <div class="card highlight-card">
-    <h3>Compare Corpora by Modality</h3>
-    <p>Aggregate learner corpora by modality and task type. Visualize distributions using bar and pie charts.</p>
-    <button class="cta-button" disabled>Coming Soon</button>
-  </div>
-
-  <div class="card highlight-card">
-    <h3>Custom CAS Querying</h3>
-    <p>Learn how to programmatically load .xmi files, extract features, and build custom datasets from annotated corpora.</p>
-    <button class="cta-button" disabled>Coming Soon</button>
-  </div>
+<div class="cards three">
+  <section class="card">
+    <h3><a href="https://github.com/dakoda-project/analysis-recipes/blob/main/3-2_Dakoda_Stage_Stats.ipynb" target="_blank" rel="noopener">Developmental stages across corpora</a></h3>
+    <p>Compare the shares of verb placement types (SVO, ADV, SEP, INV, VEND) in MERLIN, SWIKO and Kolipsi, also filtered by CEFR level. Includes bar charts.</p>
+  </section>
+  <section class="card">
+    <h3><a href="https://github.com/dakoda-project/analysis-recipes/blob/main/3-1_Dakoda_Belege.ipynb" target="_blank" rel="noopener">Finding examples of developmental stages</a></h3>
+    <p>Filter learner texts by annotated developmental stages, e.g. with at least five verb-final placements, and highlight the annotations in the text.</p>
+  </section>
+  <section class="card">
+    <h3><a href="https://github.com/dakoda-project/analysis-recipes/blob/main/2-3_CAS_low_level_access.ipynb" target="_blank" rel="noopener">Direct access to CAS data</a></h3>
+    <p>Read tokens, lemmas, parts of speech and developmental stages directly from the CAS data, e.g. to find the most frequent finite verbs.</p>
+  </section>
 </div>
+
+<p>All notebooks and installation instructions are available in the <a href="https://github.com/dakoda-project/analysis-recipes" target="_blank" rel="noopener">“analysis-recipes” GitHub repository</a>.</p>
+
+<h2>Example of an executed Jupyter notebook</h2>
+<iframe src="/notebooks/2-2_Complexity_Analysis.html" title="Example notebook" width="100%" height="800" class="notebook-frame"></iframe>

@@ -78,8 +78,6 @@ permalink: "repository/{{ corpus.fileSlug | lower }}/index.{{ corpus.data.langua
   "Production Setting": "productionSetting_"
 } %}
 
-<hr class="metadata-separator">
-
 <h2>Corpus Metadata</h2>
 
 {% for group, prefix in groups %}
@@ -112,8 +110,6 @@ permalink: "repository/{{ corpus.fileSlug | lower }}/index.{{ corpus.data.langua
   </details>
 {% endfor %}
 
-<hr class="metadata-separator">
-
 <div class="corpus-downloads">
   <h2>Downloads</h2>
   {% set downloads = corpus.data.downloads %}
@@ -135,8 +131,6 @@ permalink: "repository/{{ corpus.fileSlug | lower }}/index.{{ corpus.data.langua
     <p>Keine Downloads verfügbar.</p>
   {% endif %}
 </div>
-
-<hr class="metadata-separator">
 
 <p>
   <a href="{{ repoLink }}" class="back-link">← Back to Repository</a>
