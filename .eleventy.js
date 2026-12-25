@@ -8,9 +8,15 @@ module.exports = function (eleventyConfig) {
   [
     "input/css",
     "input/js",
-    "input/data",
-    "input/notebooks"
-  ].forEach(dir => eleventyConfig.addPassthroughCopy(dir));
+    "input/notebooks",
+    // input/data is NOT copied as a whole: only the files listed here are public.
+    "input/data/corpora.json",
+    "input/data/Dakoda_Metadata_Schema_v1.1.csv",
+    "input/data/Dakoda_Metadata_Schema_v1.1.xlsx",
+    "input/data/metadata-schema-mindmap.md"
+    // Corpus files (input/data/repo) are only linked, see input/data/downloads.json.
+    // They are copied to the server separately.
+  ].forEach(entry => eleventyConfig.addPassthroughCopy(entry));
   eleventyConfig.addPassthroughCopy({ "input/static/_redirects": "_redirects" });
   
   eleventyConfig.addPassthroughCopy({

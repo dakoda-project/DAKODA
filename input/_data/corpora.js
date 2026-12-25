@@ -27,7 +27,24 @@ function pickCEFR(val) {
  }
 
 /* -------------------- detect downloads & build URLs ---------------------- */
-function detectDownloads(meta, fileSlug) {
+// Set to true once the Shibboleth login for /data/repo/restricted/ works on the server
+const SHOW_RESTRICTED_DOWNLOADS = false;
+
+// All files a corpus can have, in the order in which they are linked
+function downloadFormats(id) {
+  return [
+    { fileName: `${id}_xmi.zip`, label: "xmi" },
+    { fileName: `${id}_txt.zip`, label: "txt" },
+    { fileName: `${id}_meta.zip`, label: "meta-json" },
+    { fileName: `metadata_overview_${id}_corpus.xlsx`, label: "meta-xlsx" },
+    { fileName: `${id}_tei.zip`, label: "tei" },
+    { fileName: `${id}_exb.zip`, label: "exb" },
+    { fileName: `${id}.xml`, label: "xml" },
+    { fileName: `${id}.json`, label: "json" },
+  ];
+}
+
+function detectDownloads(meta, fileSlug, fileList) {
   const availabilityRaw = String(pick(meta, "corpus_admin_availability", "corpus_admin_access") || "")
     .toLowerCase().trim();
   if (availabilityRaw === "closed") {
@@ -37,7 +54,7 @@ function detectDownloads(meta, fileSlug) {
       downloads_base_url: ""
     };
   }
-  const availabilityDir = availabilityRaw === "special restrictions" ? "restricted" : availabilityRaw;
+  const availabilityDir = availabilityRaw.replace(/\s+/g, "_");
   
   // Use corpus_subcorpus_signet (matches folder names), fallback to acronym then slug
   const id = String(pick(meta, "corpus_subcorpus_signet", "corpus_admin_acronym") || "").trim() || fileSlug;
@@ -45,25 +62,15 @@ function detectDownloads(meta, fileSlug) {
   // Base download path
   const downloadPath = `/data/repo/${availabilityDir}/${id}`;
   
-  // Build array of available formats
+  // Link the files that are in the list (see scripts/update-downloads.js)
   const downloads = [];
-  const formats = [
-    { ext: "_xmi.zip", label: "xmi" },
-    { ext: "_txt.zip", label: "txt" },
-    { ext: "_meta.zip", label: "meta-json" },
-    { fileName: `metadata_overview_${id}_corpus.xlsx`, label: "meta-xlsx" },
-    { ext: "_tei.zip", label: "tei" },
-    { ext: "_exb.zip", label: "exb" },
-    { ext: ".xml", label: "xml" },
-    { ext: ".json", label: "json" },
-  ];
-  
-  for (const fmt of formats) {
-    const fileName = fmt.fileName || `${id}${fmt.ext}`;
-    const filePath = path.join(__dirname, "../data/repo", availabilityDir, id, fileName);
-    if (fs.existsSync(filePath)) {
+  const hidden = availabilityDir === "restricted" && !SHOW_RESTRICTED_DOWNLOADS;
+  const available = (!hidden && fileList[availabilityDir]?.[id.normalize("NFC")]) || [];
+
+  for (const { fileName, label } of downloadFormats(id.normalize("NFC"))) {
+    if (available.includes(fileName)) {
       downloads.push({
-        format: fmt.label,
+        format: label,
         url: `${downloadPath}/${fileName}`,
         fileName: fileName,
         type: "download"
@@ -183,6 +190,9 @@ module.exports = () => {
 
   const countsMap = loadSpeakersTextsMap();
 
+  // Not caught on purpose: without this list the site would lose all download links
+  const fileList = JSON.parse(fs.readFileSync(path.join(dataDir, "downloads.json"), "utf-8"));
+
   const corpora = [];
   if (fs.existsSync(metaPath)) {
     try {
@@ -232,7 +242,7 @@ module.exports = () => {
         const speakers_texts = hit ? `${speakers_count || 0} / ${texts_count || 0}` : "";
 
         // detect DKD download files (repo layout + fallbacks)
-        const downloads = detectDownloads(meta, slug);
+        const downloads = detectDownloads(meta, slug, fileList);
  
          for (const lang of ["de", "en"]) {
            corpora.push({
@@ -278,3 +288,5 @@ module.exports = () => {
 
   return corpora;
 };
+
+module.exports.downloadFormats = downloadFormats;
