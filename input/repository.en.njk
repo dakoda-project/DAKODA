@@ -9,13 +9,11 @@ title: Repository – DAKODA Infrastructure
   Select corpora/datasets to download. Some datasets are only available to authenticated academic users (authenticated via <a href="https://edugain.org" target="_blank">EduGain</a>). You will be automatically redirected to a login screen when trying to download a restricted corpus).
 </p>
 
-<aside class="info-box" lang="en" aria-labelledby="corpus-availability"
-       style="box-sizing: border-box; max-width: calc(900px + 4rem); margin: 0 auto 1.5rem; padding: 1rem 1.25rem; display: flex; align-items: flex-start; gap: .85rem; background: #fff8e8; border-color: #a96812; border-radius: var(--radius-sm);">
-  <span aria-hidden="true"
-        style="flex: none; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border: 1.5px solid currentColor; border-radius: 50%; color: #825110; font: bold 1rem Georgia, serif;">i</span>
+<aside class="notice" lang="en" aria-labelledby="corpus-availability">
+  <span class="notice-icon" aria-hidden="true">i</span>
   <div>
-    <h2 id="corpus-availability" style="margin: 0 0 .25rem; font-size: 1.1rem; line-height: 1.4;">Corpus access</h2>
-    <p style="margin: 0; line-height: 1.55;">For technical reasons, only public corpora are currently available to download from the repository.</p>
+    <h2 id="corpus-availability">Corpus access</h2>
+    <p>For technical reasons, only public corpora are currently available to download from the repository.</p>
   </div>
 </aside>
 
@@ -24,7 +22,7 @@ title: Repository – DAKODA Infrastructure
   <div class="filter-group-enhanced">
     <div class="filter-item">
       <label for="accessFilter">Access:</label>
-      <select id="accessFilter" onchange="filterTable()">
+      <select id="accessFilter">
         <option value="all">All</option>
         <option value="open">Open</option>
         <option value="closed">Closed</option>
@@ -35,7 +33,7 @@ title: Repository – DAKODA Infrastructure
 
     <div class="filter-item">
       <label for="l1Filter">Learner L1(s):</label>
-      <select id="l1Filter" onchange="filterTable()">
+      <select id="l1Filter">
         <option value="all">All</option>
         <option value="mono">Mono</option>
         <option value="multi">Multi</option>
@@ -44,7 +42,7 @@ title: Repository – DAKODA Infrastructure
 
     <div class="filter-item">
       <label for="modalityFilter">Modality:</label>
-      <select id="modalityFilter" onchange="filterTable()">
+      <select id="modalityFilter">
         <option value="all">All</option>
         <option value="written">Written</option>
         <option value="spoken">Spoken</option>
@@ -57,7 +55,7 @@ title: Repository – DAKODA Infrastructure
       <div class="ger-row">
         <div class="ger-field">
           <label for="gerMinFilter" class="sublabel">Min</label>
-          <select id="gerMinFilter" onchange="filterTable()">
+          <select id="gerMinFilter">
             <option value="all">All</option>
             <option value="A1">A1</option>
             <option value="A2">A2</option>
@@ -69,7 +67,7 @@ title: Repository – DAKODA Infrastructure
         </div>
         <div class="ger-field">
           <label for="gerMaxFilter" class="sublabel">Max</label>
-          <select id="gerMaxFilter" onchange="filterTable()">
+          <select id="gerMaxFilter">
             <option value="all">All</option>
             <option value="A1">A1</option>
             <option value="A2">A2</option>
@@ -82,6 +80,9 @@ title: Repository – DAKODA Infrastructure
       </div>
     </div>
     <!-- end CEFR -->
+    <div class="filter-item">
+      <button type="button" id="resetFiltersBtn" class="filter-reset-btn" aria-label="Reset filters">Reset</button>
+    </div>
   </div>
 </div>
 
@@ -105,6 +106,7 @@ title: Repository – DAKODA Infrastructure
 ] %}
 
 <!-- Repository Table -->
+<div class="repo-table-scroll" role="region" aria-label="Corpus table" tabindex="0">
 <table class="repo-table" id="repoTable">
 <thead>
   <tr>
@@ -135,9 +137,7 @@ title: Repository – DAKODA Infrastructure
         <th rowspan="2">Speakers / texts</th>
 
       {% elif key == "task_interaction_mode" %}
-        {% set display = displaynames[key] or key %}
         <th rowspan="2" class="sortable" data-sort-key="modality" title="{{ key }}">
-          {{ display | truncate(35, true, '...') }}
           Modality <span class="sort-icon">↕</span>
         </th>
 
@@ -254,3 +254,4 @@ title: Repository – DAKODA Infrastructure
   {% endfor %}
 </tbody>
 </table>
+</div>

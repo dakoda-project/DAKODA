@@ -201,9 +201,37 @@
     updateIcons();
   }
 
+  // The menus use position: fixed. Place them below their button, or above it
+  // if there is not enough room, and move them along when something scrolls.
+  function attachDownloadMenus() {
+    const menus = doc.querySelectorAll('.download-menu');
+
+    function place(menu) {
+      const list = menu.querySelector('.download-dropdown');
+      const button = menu.getBoundingClientRect();
+      const height = list.offsetHeight;
+      const fitsBelow = button.bottom + height <= win.innerHeight;
+      const top = fitsBelow || button.top < height ? button.bottom : button.top - height;
+      list.style.top = `${top}px`;
+      list.style.left = `${Math.max(0, Math.min(button.left, win.innerWidth - list.offsetWidth))}px`;
+    }
+
+    menus.forEach(menu => {
+      menu.addEventListener('mouseenter', () => place(menu));
+      menu.addEventListener('focusin', () => place(menu));
+    });
+
+    const placeOpen = () => menus.forEach(menu => {
+      if (menu.matches(':hover, :focus-within')) place(menu);
+    });
+    win.addEventListener('scroll', placeOpen, { capture: true, passive: true });
+    win.addEventListener('resize', placeOpen);
+  }
+
   function initRepoTable() {
     attachFilterEvents();
     attachSorting();
+    attachDownloadMenus();
     // Initial anwenden
     applyFilters();
   }

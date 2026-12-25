@@ -9,13 +9,11 @@ title: Repositorium – DAKODA-Infrastruktur
   Wählen Sie Korpora oder einzelne Datensätze zum Herunterladen aus. Einige Datensätze sind nur für authentifizierte akademische Nutzer:innen (aus dem <a href="https://edugain.org" target="_blank">EduGain </a> Verbund) zugänglich. Der Login-Bildschirm erscheint automatisch beim Download. 
 </p>
 
-<aside class="info-box" lang="de" aria-labelledby="corpus-availability"
-       style="box-sizing: border-box; max-width: calc(900px + 4rem); margin: 0 auto 1.5rem; padding: 1rem 1.25rem; display: flex; align-items: flex-start; gap: .85rem; background: #fff8e8; border-color: #a96812; border-radius: var(--radius-sm);">
-  <span aria-hidden="true"
-        style="flex: none; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border: 1.5px solid currentColor; border-radius: 50%; color: #825110; font: bold 1rem Georgia, serif;">i</span>
+<aside class="notice" lang="de" aria-labelledby="corpus-availability">
+  <span class="notice-icon" aria-hidden="true">i</span>
   <div>
-    <h2 id="corpus-availability" style="margin: 0 0 .25rem; font-size: 1.1rem; line-height: 1.4;">Hinweis zum Korpuszugriff</h2>
-    <p style="margin: 0; line-height: 1.55;">Aus technischen Gründen stehen im Repositorium derzeit nur öffentliche Korpora zum Download bereit.</p>
+    <h2 id="corpus-availability">Hinweis zum Korpuszugriff</h2>
+    <p>Aus technischen Gründen stehen im Repositorium derzeit nur öffentliche Korpora zum Download bereit.</p>
   </div>
 </aside>
 
@@ -108,6 +106,7 @@ title: Repositorium – DAKODA-Infrastruktur
 ] %}
 
 <!-- Repository Table -->
+<div class="repo-table-scroll" role="region" aria-label="Korpustabelle" tabindex="0">
 <table class="repo-table" id="repoTable">
 <thead>
   <tr>
@@ -257,3 +256,4 @@ title: Repositorium – DAKODA-Infrastruktur
   {% endfor %}
 </tbody>
 </table>
+</div>
