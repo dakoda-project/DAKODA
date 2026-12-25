@@ -463,7 +463,12 @@ footer p {
   gap: var(--space-3);
 }
 
-.team ul,
+/* List with light dashes instead of bullets */
+.dash-list {
+  padding-left: 0.75rem;
+  list-style-type: "- ";
+}
+
 .publications {
   padding: 0;
   list-style: none;

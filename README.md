@@ -36,6 +36,7 @@ input/data/navigation.json  Navigation menu, German and English
 input/data/downloads.json  List of the corpus files on the server
 input/data/repo/          Optional local copy of the corpus files (not in Git)
 input/notebooks/          Notebooks exported as HTML
+input/publications/       BibTeX files for the landing page
 input/css/, input/js/     Styles, images and scripts
 scripts/                  Helper script that updates downloads.json
 _site/                    Generated site (not in Git, do not edit)

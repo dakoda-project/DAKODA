@@ -20,8 +20,8 @@ title: How to use DAKODA
     <h2>Cross-corpus analyses</h2>
     <p>
       If you would like to conduct a cross-corpus analysis to address a specific research question and are looking for suitable corpus data, you can use the repository to download corpora in various formats that are relevant to your research question.
+    </p>
       <ol>
-        <ol>
         <li>Go to the <a href="{{ '/repository.en.html' | url }}">repository</a>.</li>
         <li>In the filter settings, you can choose whether to filter for single-language corpora (mono) – such as the Beldeko corpus (Strobl 2020) with German learners from Belgium or the CDLK corpus (Wu & Li 2022) with German learners from China – or corpora with learners of different L1s (multi).</li>
         <li>Once you have made your selection, return to the repository and download the data in the desired format using the download icon. For further analysis, you can use Python (version >3.11<3.14), for example, for data preparation, corpus analysis, and statistical analysis. You will find an overview of the download formats in the next section.</li>
@@ -35,12 +35,13 @@ title: How to use DAKODA
   <section>
     <h2>File formats</h2>
     <p>The following formats are available for download from the <a href="{{ '/repository.en.html' | url }}">repository</a>:</p>
-  <ul>
+  <ul class="dash-list">
     <li>The .xmi (Extensible Metadata Interchange) files contain the original corpus data and the DAKODA annotations for viewing in an XMI viewer. To open and easily review the annotations, you can use an editor or the SimpleXmiViewer. For further analysis and evaluation, we recommend using Python.</li>
     <li>The .txt files (text files) contain the original learner texts and the automatically generated target hypotheses. The metadata for the learner texts is included with the text file.</li>
     <li>You can download the harmonized metadata values based on the DAKODA metadata scheme as a JSON (JavaScript Object Notation) ZIP archive from the "meta" dropdown menu.</li>
     <li>The XML-based TEI (Text Encoding Initiative) format provides the data in a structured and richly annotated format for further processing and analysis.</li>
     <li>You can also download the data in .exb format to either add further annotations in the EXMARaLDA Partitur Editor or continue editing the data in the Corpus Manager.</li>
+  </ul>
   </section>
 
   <section>

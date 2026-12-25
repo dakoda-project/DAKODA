@@ -9,6 +9,7 @@ module.exports = function (eleventyConfig) {
   [
     "input/css",
     "input/js",
+    "input/publications",
     "input/notebooks",
     // input/data is NOT copied as a whole: only the files listed here are public.
     "input/data/corpora.json",
