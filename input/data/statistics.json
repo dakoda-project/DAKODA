@@ -1,0 +1,21 @@
+{
+  "show": true,
+  "de": {
+    "title": "Die DAKODA-Datenbasis in Zahlen",
+    "figures": [
+      { "value": "41", "label": "Korpora" },
+      { "value": "14.500", "label": "Texte" },
+      { "value": "3,7 Mio.", "label": "Tokens" },
+      { "value": "450.000", "label": "automatisch annotierte Verbstellungen" }
+    ]
+  },
+  "en": {
+    "title": "The DAKODA database in numbers",
+    "figures": [
+      { "value": "41", "label": "corpora" },
+      { "value": "14,500", "label": "texts" },
+      { "value": "3.7 million", "label": "tokens" },
+      { "value": "450,000", "label": "automatically annotated verb placements" }
+    ]
+  }
+}

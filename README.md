@@ -33,6 +33,7 @@ input/repository/         Template for the corpus detail pages
 input/_data/corpora.js    Turns corpora.json into corpus pages and download links
 input/data/               Corpus metadata, metadata schema, display names
 input/data/navigation.json  Navigation menu, German and English
+input/data/statistics.json  Key figures on the landing page, German and English
 input/data/downloads.json  List of the corpus files on the server
 input/data/repo/          Optional local copy of the corpus files (not in Git)
 input/notebooks/          Notebooks exported as HTML
@@ -118,6 +119,10 @@ In a local preview, corpus links lead to a "not found" page because the files ar
 On the server, `/data/repo/restricted/` must only be accessible after a Shibboleth login. The links to these files are currently hidden. To show them once the login works, set `SHOW_RESTRICTED_DOWNLOADS` to `true` in `input/_data/corpora.js` and remove the notice about corpus access from the home and repository pages (`input/index.*.njk`, `input/repository.*.njk`).
 
 Corpora with the availability `special restrictions` are currently not downloadable. Their files are kept in `data/repo/special_restrictions/` and are neither listed nor linked.
+
+## Key figures on the landing page
+
+The numbers are entered by hand in `input/data/statistics.json`, separately for German and English. They are only displayed if `show` is `true`.
 
 ## Updating the metadata schema
 
